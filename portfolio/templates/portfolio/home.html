@@ -1,0 +1,472 @@
+{% extends "portfolio/base.html" %}
+{% load static %}
+
+{% block content %}
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-content reveal">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>{{ profile.role }} &middot; {{ profile.location }}</span>
+        </div>
+
+        <h1 class="hero-title">
+          Hi, I&rsquo;m <span class="text-gradient">{{ profile.name }}</span>
+        </h1>
+
+        <p class="hero-role font-mono">{{ profile.role }}</p>
+
+        <p class="hero-description">
+          BCA graduate building clean, efficient web applications with Python, Django, MySQL, and modern frontend technologies. Currently gaining hands-on experience as a Python Intern at Alphabit Infoway Pvt. Ltd.
+        </p>
+
+        <div class="hero-actions">
+          <a href="{% url 'portfolio:download_resume' %}" download="Ayushi_Kasundra_Resume.pdf" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download Resume</span>
+          </a>
+
+          <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"></path>
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <a href="#contact" class="btn btn-ghost">Contact Me</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="profile-frame">
+          <div class="profile-image-wrap">
+            <img
+              src="{% static 'portfolio/images/abc.jpeg' %}"
+              alt="Portrait photo of {{ profile.name }}"
+              class="profile-image"
+            />
+          </div>
+          <div class="profile-caption">
+            <div class="caption-dot" aria-hidden="true"></div>
+            <div>
+              <div class="caption-name">{{ profile.name }}</div>
+              <div class="caption-meta">BCA &middot; Saurashtra University, Rajkot</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Me Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow font-mono">01 / About Me</span>
+        <h2 class="section-title">Professional Summary</h2>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card card reveal">
+          <p class="lead-text">{{ profile.summary }}</p>
+          <p>
+            Through my internships and Django/PHP projects, I have worked on full-stack web features including database integration, user authentication, CRUD workflows, form validation, and responsive page design.
+          </p>
+        </div>
+
+        <aside class="about-facts card reveal" aria-label="Education & Profile Details">
+          <h3 class="facts-title">Education &amp; Details</h3>
+          <dl class="facts-list">
+            {% for edu in education_list %}
+              <div class="fact-item">
+                <dt>Degree</dt>
+                <dd>{{ edu.degree }} ({{ edu.field_of_study }})</dd>
+              </div>
+              <div class="fact-item">
+                <dt>University</dt>
+                <dd>{{ edu.institution }}</dd>
+              </div>
+              <div class="fact-item">
+                <dt>Graduation</dt>
+                <dd>{{ edu.completion_date }}</dd>
+              </div>
+            {% endfor %}
+            <div class="fact-item">
+              <dt>Location</dt>
+              <dd>{{ profile.location }}</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Printable Resume</dt>
+              <dd><a href="{% url 'portfolio:resume' %}" class="inline-link">Open Resume View &rarr;</a></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Education Section -->
+  <section id="experience" class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow font-mono">02 / Experience &amp; Education</span>
+        <h2 class="section-title">Work Experience &amp; Education</h2>
+        <p class="section-subtitle">
+          Internship experience in Python, Django, PHP, and database-driven web development alongside my BCA degree.
+        </p>
+      </div>
+
+      <div class="timeline">
+        {% for exp in experiences %}
+          <article class="timeline-item card reveal">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-top">
+              <div>
+                <span class="timeline-badge">
+                  {% if exp.is_current %}Internship &middot; Current{% else %}Internship{% endif %}
+                </span>
+                <h3 class="timeline-title">{{ exp.role }}</h3>
+                <p class="timeline-org">{{ exp.company }} &middot; {{ exp.location }}</p>
+              </div>
+              <span class="timeline-meta font-mono">{{ exp.period }}</span>
+            </div>
+            <ul class="timeline-points">
+              {% for point in exp.get_points_list %}
+                <li>{{ point }}</li>
+              {% endfor %}
+            </ul>
+          </article>
+        {% endfor %}
+
+        {% for edu in education_list %}
+          <article class="timeline-item card is-education reveal">
+            <span class="timeline-marker" aria-hidden="true"></span>
+            <div class="timeline-top">
+              <div>
+                <span class="timeline-badge">Education</span>
+                <h3 class="timeline-title">{{ edu.degree }}</h3>
+                <p class="timeline-org">{{ edu.institution }} &middot; {{ edu.field_of_study }}</p>
+              </div>
+              <span class="timeline-meta font-mono">{{ edu.completion_date }}</span>
+            </div>
+            {% if edu.description %}
+              <ul class="timeline-points">
+                <li>{{ edu.description }}</li>
+              </ul>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow font-mono">03 / Skills</span>
+        <h2 class="section-title">Technical &amp; Soft Skills</h2>
+        <p class="section-subtitle">
+          Core languages, frameworks, tools, and professional strengths powering my web development work.
+        </p>
+      </div>
+
+      <div class="skills-layout">
+        <div class="reveal">
+          <h3 class="subsection-title">Technical Skills</h3>
+          <div class="tech-skills-grid">
+            {% for skill in technical_skills %}
+              <div class="skill-card">
+                <span class="skill-icon" aria-hidden="true">
+                  {% if skill.icon_key == "python" %}
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3c-3 0-4.5 1.2-4.5 3.5V9h5v1.5H6C4 10.5 3 12 3 14.5S4 18.5 6 18.5h1.5V16c0-2 1.3-3.5 3.5-3.5h4.5c1.7 0 2.5-1 2.5-2.5V6.5C18 4.2 16 3 12 3z"/><path d="M12 21c3 0 4.5-1.2 4.5-3.5V15h-5v-1.5H18c2 0 3-1.5 3-4s-1-4-3-4h-1.5V8c0 2-1.3 3.5-3.5 3.5H8.5C6.8 11.5 6 12.5 6 14v3.5C6 19.8 8 21 12 21z"/></svg>
+                  {% elif skill.icon_key == "django" %}
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 8v8M9 12H7.5A1.5 1.5 0 0 0 6 13.5v1A1.5 1.5 0 0 0 7.5 16H9"/><path d="M15 8v7a2 2 0 0 1-2 2h-1"/></svg>
+                  {% elif skill.icon_key == "database" %}
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+                  {% elif skill.icon_key == "palette" %}
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/></svg>
+                  {% elif skill.icon_key == "braces" %}
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>
+                  {% elif skill.icon_key == "layout" %}
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+                  {% elif skill.icon_key == "git" %}
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 9v12M18 9v6"/><path d="M6 15c0-3 12-3 12-6"/></svg>
+                  {% elif skill.icon_key == "github" %}
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                  {% elif skill.icon_key == "server" %}
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg>
+                  {% else %}
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                  {% endif %}
+                </span>
+                <div>
+                  <div class="skill-name">{{ skill.name }}</div>
+                  <div class="skill-category">{{ skill.category }}</div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="reveal">
+          <h3 class="subsection-title">Soft Skills</h3>
+          <div class="soft-skills-grid">
+            {% for skill in soft_skills %}
+              <div class="soft-skill-card">
+                <span class="soft-skill-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span>{{ skill.name }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow font-mono">04 / Projects</span>
+        <h2 class="section-title">Featured Projects</h2>
+        <p class="section-subtitle">
+          Web applications built with Django, Python, PHP, SQLite, and MySQL, plus public Python repositories on GitHub.
+        </p>
+      </div>
+
+      <div class="projects-grid">
+        {% for project in featured_projects %}
+          <article class="project-card card reveal">
+            <div class="project-header">
+              <span class="project-type font-mono">{{ project.category }}</span>
+              {% if project.status_label %}
+                <span class="project-status-badge">{{ project.status_label }}</span>
+              {% endif %}
+            </div>
+
+            <h3 class="project-title">{{ project.title }}</h3>
+            <p class="project-summary">{{ project.summary }}</p>
+
+            {% if project.get_highlights_list %}
+              <ul class="project-highlights">
+                {% for item in project.get_highlights_list %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+
+            <div class="tech-tags">
+              {% for tech in project.get_tech_list %}
+                <span class="tech-tag">{{ tech }}</span>
+              {% endfor %}
+            </div>
+
+            <div class="project-actions">
+              <button
+                type="button"
+                class="btn btn-primary btn-sm js-project-details"
+                data-title="{{ project.title }}"
+                data-category="{{ project.category }} · {{ project.status_label }}"
+                data-summary="{{ project.summary }}"
+                data-highlights="{{ project.highlights }}"
+                data-tech="{{ project.technologies }}"
+                data-note="{{ project.repo_note }}"
+                data-url="{{ project.github_url|default:profile.github_url }}"
+              >
+                Project Details
+              </button>
+              <a
+                href="{{ project.github_url|default:profile.github_url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary btn-sm"
+              >
+                {% if project.github_url %}View Repository{% else %}GitHub Profile{% endif %}
+              </a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+      {% if github_projects %}
+        <div class="github-repos-wrapper reveal">
+          <div class="repos-header">
+            <div>
+              <h3 class="subsection-title">Public Python Repositories on GitHub</h3>
+              <p class="repos-subtitle">
+                Verified repositories available at <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/AyushiKasundra28</a>
+              </p>
+            </div>
+            <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              View All on GitHub &rarr;
+            </a>
+          </div>
+
+          <div class="repos-grid">
+            {% for repo in github_projects %}
+              <a href="{{ repo.github_url }}" target="_blank" rel="noopener noreferrer" class="repo-card">
+                <div class="repo-title-row">
+                  <span class="repo-name">{{ repo.title }}</span>
+                  <span class="repo-lang">{{ repo.technologies }}</span>
+                </div>
+                <p class="repo-desc">{{ repo.summary }}</p>
+              </a>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Certifications Section -->
+  <section id="certifications" class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-eyebrow font-mono">05 / Certifications</span>
+        <h2 class="section-title">Certifications</h2>
+        <p class="section-subtitle">
+          Completed certifications and aptitude assessments from my resume.
+        </p>
+      </div>
+
+      <div class="certifications-grid">
+        {% for cert in certifications %}
+          <article class="cert-card card reveal">
+            <span class="cert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+            </span>
+            <div>
+              <h3 class="cert-title">{{ cert.title }}</h3>
+              <p class="cert-issuer">{{ cert.issuer }}</p>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Direct Contact Section -->
+  <section id="contact" class="section section-alt">
+    <div class="container">
+      <div class="section-header section-header-centered reveal">
+        <span class="section-eyebrow font-mono">06 / Direct Contact</span>
+        <h2 class="section-title">Get In Touch</h2>
+        <p class="section-subtitle">
+          Seeking Python Developer, Django Developer, and Junior Software Developer opportunities. Reach out directly via email, GitHub, or LinkedIn.
+        </p>
+      </div>
+
+      <div class="contact-wrapper">
+        <div class="contact-cards-grid">
+          <article class="contact-card card reveal">
+            <div class="contact-card-top">
+              <div class="contact-card-heading">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                  </svg>
+                </span>
+                <h3 class="contact-card-title">Email</h3>
+              </div>
+              <button type="button" id="copy-email-btn" data-email="{{ profile.email }}" class="btn btn-sm btn-secondary">
+                Copy
+              </button>
+            </div>
+            <a href="mailto:{{ profile.email }}" class="contact-card-value">{{ profile.email }}</a>
+          </article>
+
+          <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer" class="contact-card contact-card-link card reveal">
+            <div class="contact-card-top">
+              <div class="contact-card-heading">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"></path>
+                  </svg>
+                </span>
+                <h3 class="contact-card-title">GitHub</h3>
+              </div>
+              <span class="contact-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+            <span class="contact-card-value">github.com/AyushiKasundra28</span>
+          </a>
+
+          <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" class="contact-card contact-card-link card reveal">
+            <div class="contact-card-top">
+              <div class="contact-card-heading">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                  </svg>
+                </span>
+                <h3 class="contact-card-title">LinkedIn</h3>
+              </div>
+              <span class="contact-arrow" aria-hidden="true">&rarr;</span>
+            </div>
+            <span class="contact-card-value">linkedin.com/in/ayushi-kasundra-106806403</span>
+          </a>
+
+          <article class="contact-card card reveal">
+            <div class="contact-card-top">
+              <div class="contact-card-heading">
+                <span class="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </span>
+                <h3 class="contact-card-title">Location</h3>
+              </div>
+            </div>
+            <span class="contact-card-value">{{ profile.location }}</span>
+          </article>
+        </div>
+
+        <div class="contact-actions-bar reveal">
+          <a href="{% url 'portfolio:download_resume' %}" download="Ayushi_Kasundra_Resume.pdf" class="btn btn-primary">Download Resume</a>
+          <a href="{% url 'portfolio:resume' %}" class="btn btn-secondary">View Resume Page</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project Details Modal -->
+  <div id="project-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog card">
+      <div class="modal-header">
+        <div>
+          <span id="modal-category" class="modal-eyebrow font-mono"></span>
+          <h3 id="modal-title" class="modal-title"></h3>
+        </div>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Close project details">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+{% endblock %}

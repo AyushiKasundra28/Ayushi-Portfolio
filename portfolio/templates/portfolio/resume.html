@@ -1,0 +1,214 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ profile.name }} — Resume | {{ profile.role }}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'portfolio/images/favicon.svg' %}" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #0f766e;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: var(--ink);
+      background: #f8fafc;
+      line-height: 1.5;
+      font-size: 10.5pt;
+    }
+    .toolbar {
+      max-width: 850px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .toolbar-actions { display: flex; gap: 10px; }
+    .toolbar a, .toolbar button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .toolbar .primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .page {
+      max-width: 850px;
+      margin: 16px auto 40px;
+      background: #ffffff;
+      padding: 36px 44px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 22pt; font-weight: 700; letter-spacing: -0.02em; }
+    .role { font-size: 11.5pt; font-weight: 600; color: var(--accent); margin-top: 2px; }
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin-top: 8px;
+      font-size: 9.5pt;
+      color: var(--muted);
+    }
+    .contact-row a { color: var(--ink); text-decoration: none; }
+    .contact-row a:hover { text-decoration: underline; }
+    section { margin-bottom: 16px; }
+    section:last-child { margin-bottom: 0; }
+    h2 {
+      font-size: 11pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 3px;
+      margin-bottom: 10px;
+    }
+    .item { margin-bottom: 12px; }
+    .item:last-child { margin-bottom: 0; }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .item-title { font-weight: 700; font-size: 10.5pt; }
+    .item-meta { font-size: 9.5pt; color: var(--muted); font-weight: 500; }
+    .item-subtitle { font-size: 9.5pt; color: var(--muted); font-weight: 600; }
+    ul { padding-left: 18px; margin-top: 4px; }
+    li { margin-bottom: 3px; color: #1e293b; }
+    .cert-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px 18px;
+      padding-left: 18px;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .toolbar { display: none; }
+      .page {
+        margin: 0; padding: 0; border: none; box-shadow: none;
+        border-radius: 0; max-width: 100%;
+      }
+      @page { size: A4; margin: 14mm 15mm; }
+    }
+    @media (max-width: 640px) {
+      .page { padding: 22px 18px; }
+      .cert-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="{% url 'portfolio:home' %}">&larr; Back to Portfolio</a>
+    <div class="toolbar-actions">
+      <a href="{% url 'portfolio:download_resume' %}" download="Ayushi_Kasundra_Resume.pdf" class="primary">Download PDF</a>
+      <button type="button" onclick="window.print()">Print Page</button>
+    </div>
+  </div>
+
+  <main class="page">
+    <header>
+      <h1>{{ profile.name }}</h1>
+      <div class="role">{{ profile.role }}</div>
+      <div class="contact-row">
+        <span>{{ profile.location }}</span>
+        <span><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></span>
+        <span><a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer">github.com/AyushiKasundra28</a></span>
+        <span><a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer">linkedin.com/in/ayushi-kasundra-106806403</a></span>
+      </div>
+    </header>
+
+    <section>
+      <h2>Professional Summary</h2>
+      <p>{{ profile.summary }}</p>
+    </section>
+
+    <section>
+      <h2>Work Experience</h2>
+      {% for exp in experiences %}
+        <div class="item">
+          <div class="item-header">
+            <div class="item-title">{{ exp.role }} &mdash; {{ exp.company }}</div>
+            <div class="item-meta">{{ exp.location }} | {{ exp.period }}</div>
+          </div>
+          <ul>
+            {% for point in exp.get_points_list %}
+              <li>{{ point }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      {% for project in featured_projects %}
+        <div class="item">
+          <div class="item-header">
+            <div class="item-title">{{ project.title }}</div>
+            <div class="item-meta">{{ project.technologies }}</div>
+          </div>
+          <ul>
+            {% for point in project.get_highlights_list %}
+              <li>{{ point }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      {% for edu in education_list %}
+        <div class="item">
+          <div class="item-header">
+            <div class="item-title">{{ edu.degree }} &mdash; {{ edu.field_of_study }}</div>
+            <div class="item-meta">{{ edu.completion_date }}</div>
+          </div>
+          <div class="item-subtitle">{{ edu.institution }}</div>
+        </div>
+      {% endfor %}
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <p><strong>Technical Skills:</strong> {% for skill in technical_skills %}{{ skill.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+      <p><strong>Soft Skills:</strong> {% for skill in soft_skills %}{{ skill.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    </section>
+
+    <section>
+      <h2>Certifications</h2>
+      <ul class="cert-list">
+        {% for cert in certifications %}
+          <li>{{ cert.title }}{% if cert.issuer and cert.issuer != "ICAT Assessment" %} &ndash; {{ cert.issuer }}{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
